@@ -1,0 +1,432 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================
+   LIGHT THEME (Default) — Original Pastel Healthcare
+   ========================================= */
+:root {
+  --color-primary:      #A1D6FC;
+  --color-secondary:    #C1EA76;
+  --color-accent:       #D4EDA5;
+  --color-background:   #EAF6FF;
+  --color-sidebar:      #F4FBFF;
+  --color-card:         rgba(255, 255, 255, 0.65);
+  --color-borderline:   rgba(161, 214, 252, 0.25);
+  --color-text-main:    #2C3E50;
+  --color-text-muted:   #7F8C8D;
+
+  --color-success-bg:   #ECFDF5;
+  --color-success-text: #059669;
+  --color-error-bg:     #FFF1F2;
+  --color-error-text:   #E11D48;
+  --color-warning-bg:   #FFFBEB;
+  --color-warning-text: #D97706;
+
+  /* Utility vars for CSS classes */
+  --panel-bg: linear-gradient(135deg, rgba(234, 246, 255, 0.75), rgba(161, 214, 252, 0.25));
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-shadow: 0 10px 30px -4px rgba(161, 214, 252, 0.15), 0 4px 12px -2px rgba(193, 234, 118, 0.08);
+  --glass-inset: none;
+  --glow-color: rgba(161, 214, 252, 0.55);
+  --hover-shadow: 0 12px 30px -4px rgba(161, 214, 252, 0.22), 0 6px 12px -2px rgba(193, 234, 118, 0.12);
+  --scrollbar-thumb: rgba(161, 214, 252, 0.4);
+  --scrollbar-thumb-hover: rgba(161, 214, 252, 0.7);
+}
+
+/* =========================================
+   DARK THEME
+   ========================================= */
+.dark {
+  --color-primary:      #60A5FA;
+  --color-secondary:    #4ADE80;
+  --color-accent:       #86EFAC;
+  --color-background:   #0F172A;
+  --color-sidebar:      #111827;
+  --color-card:         #1E293B;
+  --color-borderline:   #334155;
+  --color-text-main:    #F8FAFC;
+  --color-text-muted:   #94A3B8;
+
+  --color-success-bg:   #052E16;
+  --color-success-text: #4ADE80;
+  --color-error-bg:     #3F0D12;
+  --color-error-text:   #FB7185;
+  --color-warning-bg:   #422006;
+  --color-warning-text: #FBBF24;
+
+  --panel-bg: #111827;
+  --glass-bg: #1E293B;
+  --glass-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+  --glass-inset: none;
+  --glow-color: rgba(96, 165, 250, 0.25);
+  --hover-shadow: 0 12px 30px -4px rgba(0, 0, 0, 0.4), 0 4px 12px -2px rgba(0, 0, 0, 0.2);
+  --scrollbar-thumb: rgba(96, 165, 250, 0.3);
+  --scrollbar-thumb-hover: rgba(96, 165, 250, 0.6);
+}
+
+body {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(193, 234, 118, 0.15), transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(161, 214, 252, 0.2), transparent 45%),
+    var(--color-background);
+  background-attachment: fixed;
+  color: var(--color-text-main);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dark body {
+  background: var(--color-background);
+  background-attachment: unset;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 99px;
+  border: 2px solid transparent;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Glassmorphism Card */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-borderline);
+  box-shadow: var(--glass-shadow);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+.dark .glass-card {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Active Navigation Glow */
+.active-menu-glow {
+  box-shadow: 0 4px 18px 0 var(--glow-color), inset 0 0 4px rgba(255, 255, 255, 0.15);
+  border-color: var(--color-primary);
+}
+
+/* Page transition animation */
+.page-enter-active {
+  animation: fadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.page-leave-active {
+  animation: fadeIn 0.15s cubic-bezier(0.4, 0, 0.2, 1) reverse;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { transform: translateY(-10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Premium Card Hover Effect */
+.hover-lift {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--hover-shadow);
+}
+
+/* Panel Theme (Sidebar & Navbar) */
+.panel-theme {
+  background: var(--panel-bg);
+  border-color: var(--color-borderline);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+.dark .panel-theme {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* ========== AUTH PAGES STYLES ========== */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 2rem 1rem;
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  z-index: 10;
+}
+
+.auth-container-wide {
+  max-width: 768px;
+}
+
+.auth-card {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(161, 214, 252, 0.3);
+  border-radius: 1.75rem;
+  padding: 2rem;
+  box-shadow:
+    0 20px 50px -10px rgba(161, 214, 252, 0.2),
+    0 8px 24px -4px rgba(193, 234, 118, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.auth-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.auth-label {
+  font-size: 10px;
+  color: #94a3b8;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding-left: 0.25rem;
+}
+
+.auth-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.auth-input-icon {
+  position: absolute;
+  left: 0.875rem;
+  width: 1rem;
+  height: 1rem;
+  color: #94a3b8;
+  pointer-events: none;
+  transition: color 0.2s;
+}
+
+.auth-input-wrapper:focus-within .auth-input-icon {
+  color: #60a5fa;
+}
+
+.auth-input {
+  width: 100%;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  padding: 0.75rem 1rem 0.75rem 2.75rem;
+  font-size: 12px;
+  color: #1e293b;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.auth-input:focus {
+  border-color: rgba(161, 214, 252, 0.8);
+  box-shadow: 0 0 0 3px rgba(161, 214, 252, 0.25);
+}
+
+.auth-input::placeholder {
+  color: #cbd5e1;
+  font-weight: 500;
+}
+
+.auth-submit-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  background: #A1D6FC;
+  color: #1e3a5f;
+  font-size: 12px;
+  font-weight: 800;
+  border-radius: 1rem;
+  border: 1px solid rgba(161, 214, 252, 0.4);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px -2px rgba(161, 214, 252, 0.4);
+}
+
+.auth-submit-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -4px rgba(161, 214, 252, 0.5);
+}
+
+.auth-submit-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.auth-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Decorative Floating Orbs */
+.auth-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.auth-orb-1 {
+  width: 400px;
+  height: 400px;
+  background: rgba(161, 214, 252, 0.35);
+  top: -100px;
+  right: -100px;
+  animation: auth-float 8s ease-in-out infinite;
+}
+
+.auth-orb-2 {
+  width: 300px;
+  height: 300px;
+  background: rgba(193, 234, 118, 0.25);
+  bottom: -80px;
+  left: -80px;
+  animation: auth-float 10s ease-in-out infinite reverse;
+}
+
+.auth-orb-3 {
+  width: 200px;
+  height: 200px;
+  background: rgba(212, 237, 165, 0.2);
+  top: 40%;
+  left: 50%;
+  animation: auth-float 6s ease-in-out infinite 2s;
+}
+
+@keyframes auth-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-20px) scale(1.05); }
+}
+
+.auth-logo-float {
+  animation: logo-bounce 3s ease-in-out infinite;
+}
+
+@keyframes logo-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Country Code Dropdown Styles */
+.country-code-select {
+  appearance: none;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  padding: 0.75rem 2rem 0.75rem 0.75rem;
+  font-size: 12px;
+  color: #1e293b;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  min-width: 110px;
+}
+
+.country-code-select:focus {
+  border-color: rgba(161, 214, 252, 0.8);
+  box-shadow: 0 0 0 3px rgba(161, 214, 252, 0.25);
+}
+
+/* Emergency Call Button */
+.emergency-call-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  border-radius: 1rem;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  box-shadow: 0 4px 14px -2px rgba(239, 68, 68, 0.35);
+  animation: emergency-pulse 2s ease-in-out infinite;
+}
+
+.emergency-call-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -4px rgba(239, 68, 68, 0.5);
+}
+
+.emergency-call-btn:active {
+  transform: scale(0.97);
+}
+
+@keyframes emergency-pulse {
+  0%, 100% { box-shadow: 0 4px 14px -2px rgba(239, 68, 68, 0.35); }
+  50% { box-shadow: 0 4px 20px -2px rgba(239, 68, 68, 0.55), 0 0 0 4px rgba(239, 68, 68, 0.1); }
+}
+
+/* ========== EXPANDABLE ROW STYLES ========== */
+
+/* Chevron rotation for expanded state */
+.chevron-expanded {
+  transform: rotate(180deg);
+}
+
+/* Expandable row slide-down animation */
+.expandable-row {
+  animation: expandRow 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.expandable-content {
+  animation: expandContent 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes expandRow {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes expandContent {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 600px;
+  }
+}
