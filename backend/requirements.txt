@@ -1,0 +1,5 @@
+firebase-admin
+paho-mqtt
+face_recognition
+scikit-learn
+Pillow
